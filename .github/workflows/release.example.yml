@@ -1,0 +1,43 @@
+# release.example.yml
+#
+# Triggered by version tags pushed by auto-tag.yml (or npm run release:patch).
+# Customize the "Build" step for your project's output artifact.
+#
+# Rename to release.yml in your project's .github/workflows/.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: macos-latest        # change to ubuntu-latest for non-macOS projects
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # ── Customize this step for your project ──────────────────────────────
+      - name: Build
+        run: |
+          echo "TODO: replace with your build command"
+          # Examples:
+          #   bash build.sh          (macOS app → Disco.dmg)
+          #   npm run build          (Node.js → dist/)
+          #   go build -o myapp .    (Go binary)
+
+      # ── Customize the artifact name(s) below ─────────────────────────────
+      - name: Create GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes
+          # Attach build artifacts:
+          # gh release upload "${GITHUB_REF_NAME}" MyApp.dmg
+          # gh release upload "${GITHUB_REF_NAME}" dist/myapp-linux-amd64

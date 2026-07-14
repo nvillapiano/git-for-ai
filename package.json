@@ -1,0 +1,10 @@
+{
+  "name": "git-for-ai",
+  "version": "1.0.0",
+  "description": "Git + GitHub workflow system for AI-assisted development",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nvillapiano/git-for-ai.git"
+  }
+}
