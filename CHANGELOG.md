@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **Git identity now routes by directory, not SSH host aliases.** Replaced the
+  `github.com-personal` host-alias approach (and per-session `sshstart`/`sshnv`)
+  with `includeIf` rules in `~/.gitconfig`: personal repos under `~/Sites/nv/`
+  use the personal key/email, everything else defaults to onenorth. Clone URLs
+  stay the plain `git@github.com:…` copied from GitHub. Updated `claude/CLAUDE.md`,
+  `README.md`, and `setup.sh` to match.
+
 ## [1.0.0] — 2026-07-14
 
 ### Added

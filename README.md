@@ -20,18 +20,52 @@ A Git + GitHub workflow system for AI-assisted development. Built around Claude 
 ## New machine setup
 
 ```bash
-git clone git@github.com-personal:nvillapiano/git-for-ai.git ~/Sites/git-for-ai
-cd ~/Sites/git-for-ai
+git clone git@github.com:nvillapiano/git-for-ai.git ~/Sites/nv/git-for-ai
+cd ~/Sites/nv/git-for-ai
 bash setup.sh
 ```
 
 `setup.sh` symlinks `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`. Claude Code picks this up automatically in every project on the machine.
 
-**SSH key:** in any new terminal session, load the personal key before pushing:
+### Git identity (multiple GitHub accounts)
 
-```bash
-sshstart && sshnv
-```
+Two GitHub accounts share `github.com` — personal `nvillapiano` and work `nvillapiano_allegis` (onenorth). Routing is done **by directory in git config**, not with SSH host aliases, so clone URLs stay the plain `git@github.com:…` you copy from GitHub.
+
+1. Generate one key per account and add each `.pub` to the matching GitHub account:
+
+   ```bash
+   ssh-keygen -t ed25519 -C "personal" -f ~/.ssh/id_ed25519_nv
+   ssh-keygen -t ed25519 -C "onenorth" -f ~/.ssh/id_ed25519_onenorth
+   ssh-add --apple-use-keychain ~/.ssh/id_ed25519_nv
+   ssh-add --apple-use-keychain ~/.ssh/id_ed25519_onenorth
+   ```
+
+   > A given SSH key can live on only one GitHub account — if a key already authenticates as the wrong account, remove it there first.
+
+2. Set the default account in `~/.gitconfig` (onenorth on a work machine) and route `~/Sites/nv/` to personal:
+
+   ```ini
+   # ~/.gitconfig
+   [user]
+   	name = Nick Villapiano
+   	email = nvillapiano@onenorth.com
+   [core]
+   	sshCommand = "ssh -i ~/.ssh/id_ed25519_onenorth -o IdentitiesOnly=yes"
+   [includeIf "gitdir:~/Sites/nv/"]
+   	path = ~/.gitconfig-nv
+   ```
+
+   ```ini
+   # ~/.gitconfig-nv
+   [core]
+   	sshCommand = "ssh -i ~/.ssh/id_ed25519_nv -o IdentitiesOnly=yes"
+   [user]
+   	email = nickv@illapiano.com
+   ```
+
+Personal repos cloned under `~/Sites/nv/` then push as `nvillapiano` automatically; everything else defaults to onenorth. No per-session key loading needed — the keys live in the keychain.
+
+**Verify** which account a repo will push as with `git -C <repo> ls-remote origin` — not `ssh -T git@github.com`, which bypasses git's config and just reports the agent's key.
 
 ---
 
@@ -46,7 +80,7 @@ Delete `claude/`, `setup.sh`, and `package.json` from the new repo if you don't 
 ### Option B — Copy manually
 
 ```bash
-cp -r ~/Sites/git-for-ai/.github /path/to/new-project/
+cp -r ~/Sites/nv/git-for-ai/.github /path/to/new-project/
 ```
 
 Rename `release.example.yml` → `release.yml` and customize the build step.
@@ -73,8 +107,8 @@ GitHub applies PR and issue templates from a special repo named `.github` to all
 When templates here change, copy them to [`nvillapiano/.github`](https://github.com/nvillapiano/.github) to distribute:
 
 ```bash
-cp .github/pull_request_template.md ~/Sites/.github/
-cp -r .github/ISSUE_TEMPLATE ~/Sites/.github/
+cp .github/pull_request_template.md ~/Sites/nv/.github/
+cp -r .github/ISSUE_TEMPLATE ~/Sites/nv/.github/
 ```
 
 ---

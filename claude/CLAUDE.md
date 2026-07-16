@@ -51,6 +51,12 @@ Process: fix lands via `fix:` PR merged to `main`, then manually bump the patch 
 - Especially flag: regression bugs, UX pain points, future features, and architectural improvements
 - Use the repo's issue templates when present
 
-## SSH (personal repos — nvillapiano GitHub account)
-- Before any `git push`, run `sshstart` then `sshnv` in new terminal sessions to load the personal SSH key
-- Remote URLs must use the `github.com-personal` host alias: `git@github.com-personal:nvillapiano/...`
+## Git identity — multiple GitHub accounts on one machine
+Two GitHub accounts share `github.com`: personal `nvillapiano` and work `nvillapiano_allegis` (onenorth).
+
+- **Routing is by directory, via `includeIf` in `~/.gitconfig` — not SSH host aliases.** Host aliases (`git@github.com-personal:…`) break copy/paste of clone URLs, so they are not used.
+- Personal repos live under `~/Sites/nv/`; work/onenorth repos live elsewhere under `~/Sites/`. The correct key + commit email is chosen automatically by which directory the repo is in.
+- **Remotes always use the plain `git@github.com:…` URL** — clone straight from GitHub, no editing.
+- Keys: `~/.ssh/id_ed25519_nv` (personal), `~/.ssh/id_ed25519_onenorth` (work), added to the login keychain with `ssh-add --apple-use-keychain`. No per-session `sshstart`/`sshnv` is needed to push.
+- To check which account a repo will push as, run `git -C <repo> ls-remote origin`. Do **not** rely on `ssh -T git@github.com` — it bypasses git's `core.sshCommand` and only reports whatever key is in the agent, not the directory-based routing.
+- The default account is per-machine (set in `~/.gitconfig`); on a work machine onenorth is the default and `~/Sites/nv/` overrides to personal. See the README's "New machine setup" for the exact config.
