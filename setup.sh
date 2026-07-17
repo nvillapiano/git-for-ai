@@ -23,5 +23,5 @@ fi
 echo ""
 echo "Done. Claude picks up these rules in every project on this machine."
 echo ""
-echo "Next: set up git identity routing for your GitHub accounts."
-echo "See the 'Git identity (multiple GitHub accounts)' section in README.md."
+echo "Next: set up git identity routing for your GitHub accounts:"
+echo "  bash git-identity.sh      (run ./whichkey.sh first if unsure which key is which)"

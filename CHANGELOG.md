@@ -7,13 +7,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- **`git-identity.sh`** — configures directory-based routing for the two GitHub
+  accounts on a machine. Discovers which key maps to which account by asking
+  GitHub (works regardless of key filenames), prompts once for the machine's
+  primary account and remembers it, writes `~/.gitconfig` + the subdirectory
+  override via `git config` (existing settings preserved), and reports which
+  top-level `~/Sites` repos look misplaced (never moves them).
+- **`whichkey.sh`** — prints which GitHub account each `~/.ssh` key
+  authenticates as.
+
 ### Changed
 - **Git identity now routes by directory, not SSH host aliases.** Replaced the
   `github.com-personal` host-alias approach (and per-session `sshstart`/`sshnv`)
-  with `includeIf` rules in `~/.gitconfig`: personal repos under `~/Sites/nv/`
-  use the personal key/email, everything else defaults to onenorth. Clone URLs
-  stay the plain `git@github.com:…` copied from GitHub. Updated `claude/CLAUDE.md`,
-  `README.md`, and `setup.sh` to match.
+  with `includeIf` rules in `~/.gitconfig`. Each machine has a primary account
+  flat in `~/Sites` and routes the other account's repos through a named
+  subdirectory (`~/Sites/nv/` personal, `~/Sites/onenorth/` work). Clone URLs
+  stay the plain `git@github.com:…` copied from GitHub. Updated `claude/CLAUDE.md`
+  (now machine-agnostic), `README.md`, and `setup.sh` to match.
 
 ## [1.0.0] — 2026-07-14
 

@@ -55,8 +55,7 @@ Process: fix lands via `fix:` PR merged to `main`, then manually bump the patch 
 Two GitHub accounts share `github.com`: personal `nvillapiano` and work `nvillapiano_allegis` (onenorth).
 
 - **Routing is by directory, via `includeIf` in `~/.gitconfig` — not SSH host aliases.** Host aliases (`git@github.com-personal:…`) break copy/paste of clone URLs, so they are not used.
-- Personal repos live under `~/Sites/nv/`; work/onenorth repos live elsewhere under `~/Sites/`. The correct key + commit email is chosen automatically by which directory the repo is in.
-- **Remotes always use the plain `git@github.com:…` URL** — clone straight from GitHub, no editing.
-- Keys: `~/.ssh/id_ed25519_nv` (personal), `~/.ssh/id_ed25519_onenorth` (work), added to the login keychain with `ssh-add --apple-use-keychain`. No per-session `sshstart`/`sshnv` is needed to push.
+- Each machine has a **primary** account that lives flat in `~/Sites`; the **other** account's repos live in a named subdirectory (`~/Sites/nv/` for personal, `~/Sites/onenorth/` for work). Which account is primary differs per machine — don't assume. The correct key + commit email is chosen automatically by which directory the repo is in.
+- **Remotes always use the plain `git@github.com:…` URL** — clone straight from GitHub, no editing. Keys live in the login keychain, so no per-session key loading is needed to push.
 - To check which account a repo will push as, run `git -C <repo> ls-remote origin`. Do **not** rely on `ssh -T git@github.com` — it bypasses git's `core.sshCommand` and only reports whatever key is in the agent, not the directory-based routing.
-- The default account is per-machine (set in `~/.gitconfig`); on a work machine onenorth is the default and `~/Sites/nv/` overrides to personal. See the README's "New machine setup" for the exact config.
+- If a push is denied for the wrong account, the repo is probably in the wrong directory, or the machine isn't set up for routing yet — flag it and point to `git-for-ai` setup (`git-identity.sh` / `whichkey.sh`), don't guess or hand-edit remotes.
