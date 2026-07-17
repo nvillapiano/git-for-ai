@@ -23,5 +23,5 @@ fi
 echo ""
 echo "Done. Claude picks up these rules in every project on this machine."
 echo ""
-echo "Next: load your SSH key before pushing to GitHub:"
-echo "  sshstart && sshnv"
+echo "Next: set up git identity routing for your GitHub accounts:"
+echo "  bash git-identity.sh      (run ./whichkey.sh first if unsure which key is which)"
